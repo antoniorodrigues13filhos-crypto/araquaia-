@@ -664,9 +664,298 @@ will-change: clip-path;
 .cta-btn-outline:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.6); color: #fff; box-shadow: 0 10px 30px -10px rgba(255,255,255,0.1); }
 
 /* =========================================================
+CARROSSEL CILINDRO 3D INTERATIVO (DESTAQUES STIHL)
+========================================================= */
+#destaques-stihl {
+position: relative;
+z-index: 40;
+margin-top: -100vh;
+margin-top: -100svh;
+padding: 15vh 8% 72px;
+background: linear-gradient(to bottom, transparent, #111111 15vh, #111111 100%);
+overflow: hidden;
+}
+
+.cyl-header {
+text-align: center;
+max-width: 760px;
+margin: 0 auto 38px;
+}
+
+.cyl-subtitle {
+margin-top: 14px;
+font-size: clamp(13px, 1.5vw, 15px);
+color: rgba(255, 255, 255, 0.65);
+font-weight: 300;
+line-height: 1.6;
+}
+
+.cyl-stage {
+position: relative;
+width: 100%;
+height: 410px;
+perspective: 1250px;
+perspective-origin: 50% 46%;
+display: flex;
+align-items: center;
+justify-content: center;
+touch-action: pan-y;
+user-select: none;
+-webkit-user-select: none;
+cursor: grab;
+}
+.cyl-stage.is-dragging {
+cursor: grabbing;
+}
+
+.cyl-floor-glow {
+position: absolute;
+bottom: 18px;
+left: 50%;
+transform: translateX(-50%);
+width: min(560px, 86vw);
+height: 54px;
+border-radius: 50%;
+background: radial-gradient(ellipse at center, rgba(255, 184, 0, 0.22) 0%, rgba(255, 184, 0, 0.05) 55%, transparent 75%);
+filter: blur(12px);
+pointer-events: none;
+}
+
+.cyl-ring {
+position: relative;
+width: 264px;
+height: 336px;
+transform-style: preserve-3d;
+transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+will-change: transform;
+}
+.cyl-stage.is-dragging .cyl-ring {
+transition: none;
+}
+
+.cyl-card {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+border-radius: 20px;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+background: linear-gradient(155deg, rgba(28, 28, 28, 0.96) 0%, rgba(15, 15, 15, 0.98) 100%);
+border: 1px solid rgba(255, 255, 255, 0.12);
+box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+backface-visibility: visible;
+cursor: pointer;
+opacity: 0.56;
+transition: opacity 0.38s ease, border-color 0.38s ease, box-shadow 0.38s ease;
+}
+
+.cyl-card.is-front {
+opacity: 1;
+border-color: rgba(255, 184, 0, 0.72);
+box-shadow: 0 26px 56px rgba(0, 0, 0, 0.85), 0 0 34px rgba(255, 184, 0, 0.2), inset 0 1px 0 rgba(255, 184, 0, 0.35);
+}
+
+.cyl-card-badge {
+position: absolute;
+top: 12px;
+left: 12px;
+z-index: 3;
+font-size: 9px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.08em;
+padding: 4px 9px;
+border-radius: 6px;
+background: #FFB800;
+color: #111111;
+pointer-events: none;
+}
+
+.cyl-card-media {
+position: relative;
+width: 100%;
+height: 205px;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 16px;
+background: radial-gradient(circle at 50% 48%, rgba(255, 184, 0, 0.12), rgba(12, 12, 12, 0.8) 74%);
+border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.cyl-card-media img {
+width: 100%;
+height: 100%;
+object-fit: contain;
+pointer-events: none;
+filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.65));
+transition: transform 0.35s var(--ease-vibe);
+}
+.cyl-card.is-front:hover .cyl-card-media img {
+transform: scale(1.06);
+}
+
+.cyl-card-body {
+padding: 14px 16px 16px;
+display: flex;
+flex-direction: column;
+flex: 1;
+justify-content: space-between;
+}
+.cyl-card-brand {
+font-size: 9.5px;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: #FFB800;
+font-weight: 600;
+margin-bottom: 4px;
+}
+.cyl-card-title {
+font-family: 'Anton', sans-serif;
+font-size: 16px;
+line-height: 1.2;
+letter-spacing: 0.03em;
+color: #F8F8F8;
+display: -webkit-box;
+-webkit-line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+.cyl-card-cta {
+margin-top: 10px;
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #FFB800;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+}
+
+.cyl-controls {
+margin-top: 22px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 16px;
+flex-wrap: wrap;
+}
+
+.cyl-nav-btn {
+width: 44px;
+height: 44px;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.18);
+color: #F8F8F8;
+font-size: 20px;
+line-height: 1;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+.cyl-nav-btn:hover {
+border-color: #FFB800;
+background: rgba(255, 184, 0, 0.16);
+color: #FFB800;
+transform: scale(1.06);
+}
+
+.cyl-dots {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.cyl-dot {
+width: 8px;
+height: 8px;
+border-radius: 9999px;
+border: none;
+padding: 0;
+background: rgba(255, 255, 255, 0.28);
+cursor: pointer;
+transition: width 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+}
+.cyl-dot.active {
+width: 26px;
+background: #FFB800;
+box-shadow: 0 0 12px rgba(255, 184, 0, 0.65);
+}
+
+.cyl-active-bar {
+margin: 22px auto 0;
+max-width: 720px;
+padding: 14px 18px;
+border-radius: 16px;
+background: rgba(255, 255, 255, 0.03);
+border: 1px solid rgba(255, 184, 0, 0.24);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+flex-wrap: wrap;
+}
+.cyl-active-info {
+min-width: 0;
+flex: 1 1 240px;
+}
+.cyl-active-label {
+font-size: 10px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: #FFB800;
+font-weight: 600;
+margin-bottom: 3px;
+}
+.cyl-active-name {
+font-family: 'Anton', sans-serif;
+font-size: 18px;
+letter-spacing: 0.03em;
+color: #F8F8F8;
+line-height: 1.2;
+}
+.cyl-active-actions {
+display: flex;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+}
+.cyl-active-actions .product-wa-btn {
+width: auto;
+padding: 12px 16px;
+}
+
+@media (max-width: 1024px) {
+.cyl-stage { height: 380px; perspective: 1050px; }
+.cyl-ring { width: 228px; height: 310px; }
+.cyl-card-media { height: 180px; }
+}
+
+@media (max-width: 640px) {
+#destaques-stihl { padding: 14vh 6% 56px; }
+.cyl-stage { height: 345px; perspective: 880px; }
+.cyl-ring { width: 196px; height: 284px; }
+.cyl-card-media { height: 158px; padding: 12px; }
+.cyl-card-title { font-size: 14px; }
+.cyl-active-bar { padding: 14px; }
+.cyl-active-actions { width: 100%; }
+.cyl-active-actions .btn-details,
+.cyl-active-actions .product-wa-btn { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+.cyl-ring, .cyl-card { transition-duration: 0.01ms !important; }
+}
+
+/* =========================================================
 CATÁLOGO INTERATIVO — BARRA STATUS, LASER, GRID, CARDS E QUICK VIEW
 ========================================================= */
-#produtos { position: relative; z-index: 40; margin-top: -100vh; margin-top: -100svh; padding-top: 15vh; background: linear-gradient(to bottom, transparent, #111111 15vh, #111111 100%); }
+#produtos { position: relative; z-index: 40; margin-top: 0; padding-top: 72px; background: #111111; }
 
 .pulse-dot {
 width: 7px;
@@ -2169,6 +2458,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="nav-inner">
 <a href="#scroll-hero" class="nav-logo">Araguaia <span>Máquinas</span></a>
 <div class="nav-links">
+<a href="#destaques-stihl">STIHL</a>
 <a href="#produtos">Produtos</a>
 <a href="#diferenciais">Diferenciais</a>
 <a href="#depoimentos">Depoimentos</a>
@@ -2225,6 +2515,49 @@ Tudo em ferragens, hidráulicos, materiais elétricos e muito mais. Venha conhec
 <div id="scroll-indicator" class="scroll-indicator">
 <div class="mouse-icon"><div class="wheel-icon"></div></div>
 <div class="scroll-text">Role</div>
+</div>
+</div>
+</section>
+
+<!-- CARROSSEL CILINDRO 3D INTERATIVO — LINHA STIHL EM DESTAQUE -->
+<section id="destaques-stihl" aria-label="Destaques em 3D — Linha STIHL">
+<div style="max-width:1200px;margin:0 auto;">
+<div class="cyl-header">
+<span class="section-label reveal">Destaques STIHL • 3D Interativo</span>
+<h2 class="section-title reveal reveal-delay-1" style="margin-bottom:0;">
+Linha STIHL<br><span style="color:#FFB800;">em destaque.</span>
+</h2>
+<p class="cyl-subtitle reveal reveal-delay-2">
+Arraste para girar o cilindro 3D ou use as setas. Clique em qualquer equipamento para abrir os detalhes e chamar no WhatsApp.
+</p>
+</div>
+
+<div class="cyl-stage" id="cyl-stage" aria-roledescription="carrossel 3D" aria-label="Equipamentos STIHL em destaque">
+<div class="cyl-floor-glow" aria-hidden="true"></div>
+<div class="cyl-ring" id="cyl-ring"></div>
+</div>
+
+<div class="cyl-controls">
+<button type="button" class="cyl-nav-btn" id="cyl-prev" aria-label="Equipamento anterior no carrossel">‹</button>
+<div class="cyl-dots" id="cyl-dots" role="tablist" aria-label="Selecionar equipamento em destaque"></div>
+<button type="button" class="cyl-nav-btn" id="cyl-next" aria-label="Próximo equipamento no carrossel">›</button>
+</div>
+
+<div class="cyl-active-bar" id="cyl-active-bar">
+<div class="cyl-active-info">
+<div class="cyl-active-label" id="cyl-active-brand">STIHL • Destaque 1 / 5</div>
+<div class="cyl-active-name" id="cyl-active-name">ROÇADEIRA A GASOLINA STIHL FS 38 AUTOCUT C6-2</div>
+</div>
+<div class="cyl-active-actions">
+<button type="button" class="btn-details" id="cyl-active-details">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+Ver detalhes
+</button>
+<a href="#" target="_blank" rel="noopener noreferrer" class="product-wa-btn" id="cyl-active-wa">
+<svg width="15" height="15" aria-hidden="true"><use href="#wa-icon"/></svg>
+WhatsApp
+</a>
+</div>
 </div>
 </div>
 </section>
@@ -2527,6 +2860,11 @@ referrerpolicy="no-referrer-when-downgrade">
 <option>Motosserra a Combustão STIHL MS 172</option>
 <option>Roçadeira a Combustão STIHL FS 120</option>
 <option>Soprador a Combustão STIHL BG 50</option>
+<option>Roçadeira a Gasolina STIHL FS 38 AutoCut C6-2</option>
+<option>Motosserra a Gasolina STIHL MS 212 (2.4cv, Sabre 45cm)</option>
+<option>Motosserra a Gasolina STIHL MS 250 (3.1cv, 45.4cc)</option>
+<option>Motosserra a Gasolina STIHL MS 261 (4.1cv, Sabre 45cm)</option>
+<option>Motosserra a Gasolina STIHL MS 661 (Sabre 63cm)</option>
 <option>Caixa de Ferramentas Stanley Modelo STMT17993 (203 Peças)</option>
 <option>Ferramentas Stanley Modelo STMT71662 (183 Peças)</option>
 <option>Jogo de Soquetes 150 Peças R99-150LA Stanley</option>
@@ -2572,6 +2910,8 @@ Ao solicitar um orçamento, você concorda com a nossa <a href="politica-de-priv
 <a href="#produto-motosserra" class="footer-link">Motosserra STIHL MS 172</a>
 <a href="#produto-rocadeira" class="footer-link">Roçadeira STIHL FS 120</a>
 <a href="#produto-soprador-bg50" class="footer-link">Soprador STIHL BG 50</a>
+<a href="#destaques-stihl" class="footer-link">Roçadeira STIHL FS 38</a>
+<a href="#destaques-stihl" class="footer-link">Motosserras STIHL MS 212 / 250 / 261 / 661</a>
 <a href="#produto-stanley-stmt17993" class="footer-link">Caixa Stanley STMT17993</a>
 <a href="#produto-stanley-stmt71662" class="footer-link">Ferramentas Stanley STMT71662</a>
 <a href="#produto-stanley-r99-150la" class="footer-link">Soquetes Stanley R99-150LA</a>
@@ -3048,11 +3388,125 @@ images: [
 }
 ];
 
+const CYLINDER_PRODUTOS = [
+{
+id: "cyl-fs38",
+marca: "STIHL",
+badge: "Leve e Prática • AutoCut C6-2",
+badgeClass: "badge-new",
+nome: "ROÇADEIRA A GASOLINA STIHL FS 38 AUTOCUT C6-2",
+waTrackName: "ROCADEIRA STIHL FS 38 AUTOCUT C6-2",
+alt: "Roçadeira a Gasolina STIHL FS 38 AutoCut C6-2 - Araguaia Máquinas Anápolis",
+chips: ["AutoCut C6-2", "A Gasolina", "Modelo FS 38"],
+desc: "Roçadeira leve e ergonômica equipada com cabeçote de corte AutoCut C6-2, ideal para acabamentos em gramados, bordas de jardins, calçadas e áreas residenciais.",
+features: [
+"Cabeçote AutoCut C6-2 com avanço prático do fio de nylon",
+"Leve, ágil e fácil de manusear em acabamentos",
+"Qualidade e confiabilidade STIHL com nota fiscal"
+],
+waUrl: "https://wa.me/556230997275?text=" + encodeURIComponent("Olá, Araguaia Máquinas! Tenho interesse na ROÇADEIRA A GASOLINA STIHL FS 38 AUTOCUT C6-2. Pode me passar o valor e condições?"),
+images: [
+"FS 38 Roçadeira,AutoCut C6-2/Captura_de_tela_2026-11-30_041143.png_0bc2c549.webp",
+"FS 38 Roçadeira,AutoCut C6-2/Captura_de_tela_2026-11-30_041143.png_c3b968d2.webp",
+"FS 38 Roçadeira,AutoCut C6-2/Captura_de_tela_2026-11-30_041301.png_d14d07ca.webp"
+]
+},
+{
+id: "cyl-ms212",
+marca: "STIHL",
+badge: "2.4 CV • Sabre 45cm",
+badgeClass: "badge-pro",
+nome: "MOTOSSERRA A GASOLINA 2.4CV SABRE 45CM MS 212 STIHL",
+waTrackName: "MOTOSSERRA STIHL MS 212 2.4CV SABRE 45CM",
+alt: "Motosserra a Gasolina 2.4cv Sabre 45cm MS 212 STIHL - Araguaia Máquinas Anápolis",
+chips: ["2.4 CV", "Sabre 45 cm", "Modelo MS 212"],
+desc: "Motosserra a gasolina com 2.4 CV de potência e sabre de 45 cm, desenvolvida para corte de lenha, podas e manutenção em propriedades rurais e chácaras.",
+features: [
+"Potência de 2.4 CV com excelente relação peso-potência",
+"Sabre de 45 cm para cortes versáteis e eficientes",
+"Partida facilitada e ergonomia STIHL"
+],
+waUrl: "https://wa.me/556230997275?text=" + encodeURIComponent("Olá, Araguaia Máquinas! Tenho interesse na MOTOSSERRA A GASOLINA 2.4CV SABRE 45CM MS 212 STIHL. Pode me passar o valor e condições?"),
+images: [
+"Motosserra A Gasolina 2.4cv Sabre 45cm Ms 212 Stihl/Captura_de_tela_2026-12-01_022813.png_0eedd753.webp",
+"Motosserra A Gasolina 2.4cv Sabre 45cm Ms 212 Stihl/Captura_de_tela_2026-12-01_022813.png_85e010c5.webp",
+"Motosserra A Gasolina 2.4cv Sabre 45cm Ms 212 Stihl/Captura_de_tela_2026-12-01_022813.png_df6a1008.webp"
+]
+},
+{
+id: "cyl-ms261",
+marca: "STIHL",
+badge: "4.1 CV • Linha PRO",
+badgeClass: "badge-hot",
+nome: "MOTOSSERRA GASOLINA 4.1CV MS 261 SABRE 45CM STIHL",
+waTrackName: "MOTOSSERRA STIHL MS 261 4.1CV SABRE 45CM",
+alt: "Motosserra a Gasolina 4.1cv MS 261 Sabre 45cm STIHL - Araguaia Máquinas Anápolis",
+chips: ["4.1 CV", "Sabre 45 cm", "Modelo MS 261"],
+desc: "Alta performance profissional com 4.1 CV de potência e sabre de 45 cm. Ideal para trabalhos florestais exigentes, desbaste e cortes intensivos com baixo consumo.",
+features: [
+"Motor potente de 4.1 CV para uso profissional contínuo",
+"Sabre de 45 cm com alto desempenho de corte",
+"Sistema antivibratório e filtro de longa duração"
+],
+waUrl: "https://wa.me/556230997275?text=" + encodeURIComponent("Olá, Araguaia Máquinas! Tenho interesse na MOTOSSERRA GASOLINA 4.1CV MS 261 SABRE 45CM STIHL. Pode me passar o valor e condições?"),
+images: [
+"Motosserra Gasolina 4.1cv Ms 261 Sabre 45cm Stihl/Captura_de_tela_2026-12-01_023516.png_a41aec5e.webp",
+"Motosserra Gasolina 4.1cv Ms 261 Sabre 45cm Stihl/Captura_de_tela_2026-12-01_023516.png_bcfa0fdd.webp",
+"Motosserra Gasolina 4.1cv Ms 261 Sabre 45cm Stihl/Captura_de_tela_2026-12-01_023516.png_f4d3e88c.webp"
+]
+},
+{
+id: "cyl-ms661",
+marca: "STIHL",
+badge: "Uso Pesado • Sabre 63cm",
+badgeClass: "badge-hot",
+nome: "MOTOSSERRA GASOLINA MS 661 SABRE 63CM STIHL",
+waTrackName: "MOTOSSERRA STIHL MS 661 SABRE 63CM",
+alt: "Motosserra a Gasolina MS 661 Sabre 63cm STIHL - Araguaia Máquinas Anápolis",
+chips: ["Sabre 63 cm", "Alta Potência", "Modelo MS 661"],
+desc: "Projetada para os trabalhos florestais mais pesados e corte de toras de grande diâmetro, unindo força extrema, sabre de 63 cm e durabilidade incomparável.",
+features: [
+"Sabre longo de 63 cm para toras e madeiras espessas",
+"Desempenho extremo para operações florestais pesadas",
+"Construção robusta com tecnologia STIHL"
+],
+waUrl: "https://wa.me/556230997275?text=" + encodeURIComponent("Olá, Araguaia Máquinas! Tenho interesse na MOTOSSERRA GASOLINA MS 661 SABRE 63CM STIHL. Pode me passar o valor e condições?"),
+images: [
+"Motosserra Gasolina Ms 661 Sabre 63cm Stihl/melhore_a_qualida_85a21359.webp",
+"Motosserra Gasolina Ms 661 Sabre 63cm Stihl/melhore_a_qualida_916d2be0.webp",
+"Motosserra Gasolina Ms 661 Sabre 63cm Stihl/melhore_a_qualida_9d15d716.webp"
+]
+},
+{
+id: "cyl-ms250",
+marca: "STIHL",
+badge: "45.4cc • 3.1 CV",
+badgeClass: "badge-hot",
+nome: "MOTOSSERRA À GASOLINA STIHL 45.4CC MS 250 3.1CV",
+waTrackName: "MOTOSSERRA STIHL MS 250 45.4CC 3.1CV",
+alt: "Motosserra a Gasolina STIHL 45.4cc MS 250 3.1cv - Araguaia Máquinas Anápolis",
+chips: ["45.4 cc", "3.1 CV", "Modelo MS 250"],
+desc: "Consagrada pela força e agilidade, a STIHL MS 250 entrega 3.1 CV em 45.4 cc para derrubada leve, desgalhamento e corte de lenha com alto rendimento no campo.",
+features: [
+"Motor de 45.4 cc e 3.1 CV de alta eficiência",
+"Excelente equilíbrio para trabalho prolongado",
+"Qualidade STIHL com garantia de fábrica e nota fiscal"
+],
+waUrl: "https://wa.me/556230997275?text=" + encodeURIComponent("Olá, Araguaia Máquinas! Tenho interesse na MOTOSSERRA À GASOLINA STIHL 45.4CC MS 250 3.1CV. Pode me passar o valor e condições?"),
+images: [
+"Motosserra À Gasolina Stihl 45.4cc Ms 250 3.1cv/melhore_a_qualidade_0f54477c.webp",
+"Motosserra À Gasolina Stihl 45.4cc Ms 250 3.1cv/melhore_a_qualidade_c542557b.webp",
+"Motosserra À Gasolina Stihl 45.4cc Ms 250 3.1cv/melhore_a_qualidade_ecd74122.webp"
+]
+}
+];
+
 const totalPages = Math.ceil(CATALOGO_PRODUTOS.length / ITEMS_PER_PAGE);
 let currentPage = 1;
 let pageTransitionTimer = null;
 
 let modalOpen = false;
+let modalSourceList = CATALOGO_PRODUTOS;
 let modalProductIdx = 0;
 let modalViewIdx = 0;
 let modalLayerTimer = null;
@@ -3305,7 +3759,7 @@ renderPageCards(currentPage, null);
 }
 
 function setModalView(viewIdx, animateZoom = true) {
-const p = CATALOGO_PRODUTOS[modalProductIdx];
+const p = modalSourceList[modalProductIdx];
 if (!p || !p.images.length) return;
 
 modalViewIdx = (viewIdx + p.images.length) % p.images.length;
@@ -3328,7 +3782,7 @@ btn.setAttribute('aria-selected', String(i === modalViewIdx));
 }
 
 function populateModal(p, initialView = 0) {
-pmCounter.textContent = `${modalProductIdx + 1} / ${CATALOGO_PRODUTOS.length}`;
+pmCounter.textContent = `${modalProductIdx + 1} / ${modalSourceList.length}`;
 
 pmBadge.className = `pm-badge-inline ${p.badgeClass}`;
 pmBadge.textContent = p.badge;
@@ -3362,14 +3816,15 @@ pmThumbs.appendChild(btn);
 setModalView(initialView, false);
 }
 
-function openProductModal(productIdx, initialView = 0, sourceCardEl = null) {
+function openProductModal(productIdx, initialView = 0, sourceCardEl = null, sourceList = CATALOGO_PRODUTOS) {
 try {
+modalSourceList = Array.isArray(sourceList) && sourceList.length ? sourceList : CATALOGO_PRODUTOS;
 modalProductIdx = productIdx;
 modalViewIdx = initialView;
 modalOpen = true;
 window.__productModalOpen = true;
 
-populateModal(CATALOGO_PRODUTOS[modalProductIdx], initialView);
+populateModal(modalSourceList[modalProductIdx], initialView);
 
 if (!REDUCED_MOTION && sourceCardEl) {
 const rect = sourceCardEl.getBoundingClientRect();
@@ -3421,9 +3876,10 @@ document.body.classList.remove('modal-open');
 function stepModalProduct(direction) {
 if (!modalOpen) return;
 
-const total = CATALOGO_PRODUTOS.length;
+const total = modalSourceList.length;
 modalProductIdx = (modalProductIdx + direction + total) % total;
 
+if (modalSourceList === CATALOGO_PRODUTOS) {
 const targetPage = Math.floor(modalProductIdx / ITEMS_PER_PAGE) + 1;
 if (targetPage !== currentPage) {
 clearTimeout(pageTransitionTimer);
@@ -3431,8 +3887,11 @@ currentPage = targetPage;
 gridEl.classList.remove('exit-left', 'exit-right');
 renderPageCards(currentPage, null);
 }
+} else if (modalSourceList === CYLINDER_PRODUTOS && typeof window.__goToCylinderIndex === 'function') {
+window.__goToCylinderIndex(modalProductIdx);
+}
 
-populateModal(CATALOGO_PRODUTOS[modalProductIdx], 0);
+populateModal(modalSourceList[modalProductIdx], 0);
 
 if (!REDUCED_MOTION) {
 clearTimeout(modalLayerTimer);
@@ -3537,6 +3996,205 @@ renderPageCards(1, null);
 if (window.location.hash) {
 focusProductByHash(window.location.hash, false);
 }
+
+/* =========================================================
+1B. CARROSSEL CILINDRO 3D INTERATIVO (LINHA STIHL)
+========================================================= */
+(() => {
+const cylStage = document.getElementById('cyl-stage');
+const cylRing = document.getElementById('cyl-ring');
+const cylPrevBtn = document.getElementById('cyl-prev');
+const cylNextBtn = document.getElementById('cyl-next');
+const cylDotsWrap = document.getElementById('cyl-dots');
+const cylActiveBrand = document.getElementById('cyl-active-brand');
+const cylActiveName = document.getElementById('cyl-active-name');
+const cylActiveDetails = document.getElementById('cyl-active-details');
+const cylActiveWa = document.getElementById('cyl-active-wa');
+
+if (!cylStage || !cylRing || !CYLINDER_PRODUTOS.length) return;
+
+const count = CYLINDER_PRODUTOS.length;
+const stepDeg = 360 / count;
+let currentAngle = 0;
+let activeIdx = 0;
+let isDragging = false;
+let dragStartX = 0;
+let dragStartAngle = 0;
+let dragMoved = false;
+let autoTimer = null;
+let isHovered = false;
+
+function getCylinderRadius() {
+const w = window.innerWidth;
+if (w <= 640) return 205;
+if (w <= 1024) return 260;
+return 330;
+}
+
+const cylCards = CYLINDER_PRODUTOS.map((p, i) => {
+const card = document.createElement('article');
+card.className = 'cyl-card' + (i === 0 ? ' is-front' : '');
+card.setAttribute('role', 'group');
+card.setAttribute('aria-label', p.nome);
+card.innerHTML = `
+<span class="cyl-card-badge">${p.badge}</span>
+<div class="cyl-card-media">
+<img src="${encPath(p.images[0])}" alt="${p.alt}" width="400" height="400" loading="lazy" decoding="async">
+</div>
+<div class="cyl-card-body">
+<div>
+<div class="cyl-card-brand">${p.marca}</div>
+<h3 class="cyl-card-title">${p.nome}</h3>
+</div>
+<div class="cyl-card-cta">Ver detalhes e WhatsApp →</div>
+</div>
+`;
+
+card.addEventListener('click', () => {
+if (dragMoved) return;
+if (i === activeIdx) {
+openProductModal(i, 0, card, CYLINDER_PRODUTOS);
+} else {
+goToCylinderIndex(i);
+}
+});
+
+cylRing.appendChild(card);
+return card;
+});
+
+const cylDots = CYLINDER_PRODUTOS.map((p, i) => {
+const dot = document.createElement('button');
+dot.type = 'button';
+dot.className = 'cyl-dot' + (i === 0 ? ' active' : '');
+dot.setAttribute('role', 'tab');
+dot.setAttribute('aria-selected', String(i === 0));
+dot.setAttribute('aria-label', `Ver ${p.nome}`);
+dot.addEventListener('click', () => goToCylinderIndex(i));
+cylDotsWrap.appendChild(dot);
+return dot;
+});
+
+function positionCylinderCards() {
+const radius = getCylinderRadius();
+cylCards.forEach((card, i) => {
+card.style.transform = `rotateY(${i * stepDeg}deg) translateZ(${radius}px)`;
+});
+cylRing.style.transform = `rotateY(${currentAngle}deg)`;
+}
+
+function updateCylinderUI() {
+const norm = ((-Math.round(currentAngle / stepDeg)) % count + count) % count;
+activeIdx = norm;
+const p = CYLINDER_PRODUTOS[activeIdx];
+
+cylCards.forEach((card, i) => card.classList.toggle('is-front', i === activeIdx));
+cylDots.forEach((dot, i) => {
+dot.classList.toggle('active', i === activeIdx);
+dot.setAttribute('aria-selected', String(i === activeIdx));
+});
+
+if (cylActiveBrand) cylActiveBrand.textContent = `${p.marca} • Destaque ${activeIdx + 1} / ${count}`;
+if (cylActiveName) cylActiveName.textContent = p.nome;
+if (cylActiveWa) {
+cylActiveWa.href = p.waUrl;
+cylActiveWa.onclick = () => trackProductWhatsApp(p.waTrackName);
+}
+}
+
+function goToCylinderIndex(targetIdx) {
+const normTarget = ((targetIdx % count) + count) % count;
+const currentSteps = Math.round(currentAngle / stepDeg);
+const currentMod = ((-currentSteps) % count + count) % count;
+let diff = normTarget - currentMod;
+if (diff > count / 2) diff -= count;
+if (diff < -count / 2) diff += count;
+
+currentAngle = (currentSteps - diff) * stepDeg;
+cylRing.style.transform = `rotateY(${currentAngle}deg)`;
+updateCylinderUI();
+restartAutoRotate();
+}
+
+window.__goToCylinderIndex = goToCylinderIndex;
+
+function restartAutoRotate() {
+clearInterval(autoTimer);
+if (REDUCED_MOTION) return;
+autoTimer = setInterval(() => {
+if (!isHovered && !isDragging && !modalOpen) {
+currentAngle -= stepDeg;
+cylRing.style.transform = `rotateY(${currentAngle}deg)`;
+updateCylinderUI();
+}
+}, 4200);
+}
+
+if (cylPrevBtn) {
+cylPrevBtn.addEventListener('click', () => {
+currentAngle += stepDeg;
+cylRing.style.transform = `rotateY(${currentAngle}deg)`;
+updateCylinderUI();
+restartAutoRotate();
+});
+}
+
+if (cylNextBtn) {
+cylNextBtn.addEventListener('click', () => {
+currentAngle -= stepDeg;
+cylRing.style.transform = `rotateY(${currentAngle}deg)`;
+updateCylinderUI();
+restartAutoRotate();
+});
+}
+
+if (cylActiveDetails) {
+cylActiveDetails.addEventListener('click', () => {
+openProductModal(activeIdx, 0, cylCards[activeIdx], CYLINDER_PRODUTOS);
+});
+}
+
+cylStage.addEventListener('pointerdown', (e) => {
+if (e.button !== undefined && e.button !== 0) return;
+isDragging = true;
+dragMoved = false;
+dragStartX = e.clientX;
+dragStartAngle = currentAngle;
+cylStage.classList.add('is-dragging');
+clearInterval(autoTimer);
+});
+
+window.addEventListener('pointermove', (e) => {
+if (!isDragging) return;
+const dx = e.clientX - dragStartX;
+if (Math.abs(dx) > 7) dragMoved = true;
+currentAngle = dragStartAngle + dx * 0.28;
+cylRing.style.transform = `rotateY(${currentAngle}deg)`;
+}, { passive: true });
+
+function endDrag() {
+if (!isDragging) return;
+isDragging = false;
+cylStage.classList.remove('is-dragging');
+currentAngle = Math.round(currentAngle / stepDeg) * stepDeg;
+cylRing.style.transform = `rotateY(${currentAngle}deg)`;
+updateCylinderUI();
+restartAutoRotate();
+setTimeout(() => { dragMoved = false; }, 50);
+}
+
+window.addEventListener('pointerup', endDrag);
+window.addEventListener('pointercancel', endDrag);
+
+cylStage.addEventListener('mouseenter', () => { isHovered = true; });
+cylStage.addEventListener('mouseleave', () => { isHovered = false; });
+
+window.addEventListener('resize', positionCylinderCards, { passive: true });
+
+positionCylinderCards();
+updateCylinderUI();
+restartAutoRotate();
+})();
 
 /* =========================================================
 2. INTRO CINEMATOGRÁFICA: FAÍSCAS + SCRAMBLE + CORTINA DUPLA
@@ -4612,7 +5270,12 @@ addOptions([
 { text: "💦 Lavadora de Alta Pressão RE 90 Plus", val: "Lavadora de Alta Pressão STIHL RE 90 Plus" },
 { text: "🪚 Motosserra a Combustão MS 172", val: "Motosserra a Combustão STIHL MS 172" },
 { text: "🌾 Roçadeira a Combustão FS 120", val: "Roçadeira a Combustão STIHL FS 120" },
-{ text: "🍂 Soprador a Combustão BG 50", val: "Soprador a Combustão STIHL BG 50" }
+{ text: "🍂 Soprador a Combustão BG 50", val: "Soprador a Combustão STIHL BG 50" },
+{ text: "✂️ Roçadeira FS 38 AutoCut C6-2", val: "Roçadeira a Gasolina STIHL FS 38 AutoCut C6-2" },
+{ text: "🪚 Motosserra MS 212 (2.4cv • 45cm)", val: "Motosserra a Gasolina STIHL MS 212 2.4cv Sabre 45cm" },
+{ text: "🪚 Motosserra MS 250 (3.1cv • 45.4cc)", val: "Motosserra a Gasolina STIHL MS 250 3.1cv 45.4cc" },
+{ text: "🪚 Motosserra MS 261 (4.1cv • 45cm)", val: "Motosserra a Gasolina STIHL MS 261 4.1cv Sabre 45cm" },
+{ text: "🪚 Motosserra MS 661 (Sabre 63cm)", val: "Motosserra a Gasolina STIHL MS 661 Sabre 63cm" }
 ]);
 });
 } else if (opt.val === 'linha-ferramentas') {
